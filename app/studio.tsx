@@ -22,6 +22,8 @@ import {
   ArrowUpRight,
   RefreshCw,
 } from "lucide-react";
+import { CirclePlay } from "lucide-react";
+import Tour from "./tour";
 import Photo from "./photo";
 const Pdf = dynamic(() => import("./pdf"), {
   ssr: false,
@@ -53,30 +55,35 @@ export default function Studio({
 }) {
   const [mode, choose] = useState(initial),
     [seen, visit] = useState([initial]);
+  const [touring, tour] = useState(false);
+  const groups = [
+    { title: "Image tools", items: menu.slice(0, boundary) },
+    { title: "PDF tools", items: menu.slice(boundary) },
+  ];
+  if (tools.find((t) => t.id === initial)?.category === "pdf") groups.reverse();
   const [transfer, send] = useState<File>();
   const current = tools.find((t) => t.id === mode)!,
     pdf = current.category === "pdf";
   return (
     <section className="studio" google-side-rail-overlap="false">
       <aside className="rail box">
-        {["Image tools", "PDF tools"].map((title, i) => (
+        {groups.map(({ title, items }) => (
           <div key={title}>
             <h3>{title}</h3>
-            {menu
-              .slice(i ? boundary : 0, i ? undefined : boundary)
-              .map(([id, name, Icon]) => (
-                <button
-                  key={id}
-                  aria-pressed={id === mode}
-                  onClick={() => {
-                    choose(id);
-                    if (!seen.includes(id)) visit([...seen, id]);
-                  }}
-                >
-                  <Icon />
-                  {name}
-                </button>
-              ))}
+            {items.map(([id, name, Icon]) => (
+              <button
+                key={id}
+                aria-pressed={id === mode}
+                onClick={() => {
+                  tour(false);
+                  choose(id);
+                  if (!seen.includes(id)) visit([...seen, id]);
+                }}
+              >
+                <Icon />
+                {name}
+              </button>
+            ))}
           </div>
         ))}
         <small>
@@ -93,6 +100,14 @@ export default function Studio({
           ) : (
             <strong>{current.name}</strong>
           )}
+          <button
+            className="learnEditor"
+            aria-haspopup="dialog"
+            onClick={() => tour(true)}
+          >
+            <CirclePlay size={18} />
+            Learn how this editor works
+          </button>
           <a
             href={
               initial === mode && initial !== "compressor"
@@ -126,6 +141,7 @@ export default function Studio({
         {seen.some((id) => menu.slice(boundary).some((m) => m[0] === id)) && (
           <div hidden={!pdf}>
             <Pdf
+              touring={touring && pdf}
               transfer={transfer}
               clear={() => send(undefined)}
               mode={pdf ? mode : ""}
@@ -133,6 +149,9 @@ export default function Studio({
           </div>
         )}
       </div>
+      {touring && (
+        <Tour key={mode} mode={mode} pdf={pdf} close={() => tour(false)} />
+      )}
     </section>
   );
 }

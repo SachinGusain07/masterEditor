@@ -25,16 +25,27 @@ import {
   fonts,
 } from "./document";
 import Extras from "./pdf-extras";
+const sample = [
+  {
+    ...fresh(),
+    items: [
+      line("Tour preview", 48, 80, 26),
+      line("Your document will appear here.", 48, 122, 16),
+    ],
+  },
+];
 export default function Pdf({
+  touring,
   mode,
   transfer,
   clear,
 }: {
+  touring: boolean;
   mode: string;
   transfer?: File;
   clear: () => void;
 }) {
-  const [pages, set] = useState<Sheet[]>([]),
+  const [documents, set] = useState<Sheet[]>([]),
     [index, go] = useState(0),
     [selected, select] = useState(-1),
     [detected, detect] = useState<Item[]>([]),
@@ -44,6 +55,7 @@ export default function Pdf({
     [scale, res] = useState(2),
     [paper, pick] = useState("A4"),
     [zoom, magnify] = useState(100);
+  const pages = touring && !documents.length ? sample : documents;
   const page = pages[index],
     item = page?.items[selected],
     canvas = useRef<HTMLCanvasElement>(null);
@@ -171,7 +183,7 @@ export default function Pdf({
   }
   const exports = (
     <>
-      <div className="duo">
+      <div className="duo" data-tour="resolution">
         <label>
           Image type
           <select value={format} onChange={(e) => choose(e.target.value)}>
@@ -191,17 +203,27 @@ export default function Pdf({
         </label>
       </div>
       <div className="duo">
-        <button onClick={() => run("Rendering", () => images(false))}>
+        <button
+          data-tour="render"
+          onClick={() => run("Rendering", () => images(false))}
+        >
           Save image
         </button>
-        <button onClick={() => run("Packing", () => images(true))}>
+        <button
+          data-tour="pack"
+          onClick={() => run("Packing", () => images(true))}
+        >
           All as ZIP
         </button>
       </div>
     </>
   );
   return (
-    <fieldset disabled={!!busy} className="columns pdfdesk">
+    <fieldset
+      disabled={!!busy}
+      className="columns pdfdesk"
+      data-sample={pages === sample}
+    >
       <div className="box viewer">
         {transfer && (
           <div className="duo">
@@ -403,6 +425,7 @@ export default function Pdf({
           </select>
           <button
             disabled={pages.length >= 100}
+            data-tour="blank"
             onClick={() => append([blank])}
           >
             + Blank page
@@ -425,7 +448,7 @@ export default function Pdf({
               }
             />
             <div className="duo">
-              <button onClick={() => add(line("New text"))}>
+              <button data-tour="text" onClick={() => add(line("New text"))}>
                 <Type />
                 Add text
               </button>
@@ -454,6 +477,7 @@ export default function Pdf({
               <label>
                 Edit existing text
                 <select
+                  data-tour="existing"
                   value=""
                   onChange={(e) => replace(detected[+e.target.value])}
                 >
@@ -563,6 +587,7 @@ export default function Pdf({
               </>
             )}
             <button
+              data-tour="save"
               className="btn"
               onClick={() =>
                 run("Saving", async () =>

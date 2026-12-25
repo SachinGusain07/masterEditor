@@ -26,7 +26,7 @@ export default function Extras({
   const panels = {
     rotate: (
       <details open={mode === "rotate"}>
-        <summary>Rotate pages</summary>
+        <summary data-tour="rotate">Rotate pages</summary>
         <label>
           <input
             type="checkbox"
@@ -46,7 +46,7 @@ export default function Extras({
     ),
     sign: (
       <details open={mode === "sign"}>
-        <summary>Draw signature</summary>
+        <summary data-tour="sign">Draw signature</summary>
         <canvas
           aria-label="Signature pad"
           width={640}
@@ -116,7 +116,7 @@ export default function Extras({
     ),
     "extract-text": (
       <details open={mode === "extract-text"}>
-        <summary>Extract source text</summary>
+        <summary data-tour="extract">Extract source text</summary>
         <Extract key={index} {...{ pages, page }} />
       </details>
     ),
