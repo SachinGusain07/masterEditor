@@ -5,6 +5,30 @@ import { tools, base, categories } from "../../registry";
 import Editor from "../../editor";
 import { Cards } from "../../cards";
 import { Ad } from "../../services";
+const summaries: Record<string, string> = {
+  editor:
+    "Edit PDF text online, add images, sign and rotate pages. Preview changes and download a PDF in your browser without uploading your document.",
+  "photo-editor":
+    "Edit photos online for free. Add text to a photo, move stickers, adjust colors and apply frames or filters. Download a JPG, PNG or WebP.",
+  rotate:
+    "Rotate a PDF left, right or 180 degrees. Fix one sideways page or turn the entire document, preview the result and download your PDF.",
+  sign: "Sign a PDF online for free. Draw a signature with your mouse or finger, place it on the page and download your PDF with a visible signature.",
+  "extract-text":
+    "Convert PDF to text online. Copy selectable text from a single page or download all pages as a TXT file. Works locally with text-based PDFs.",
+};
+const related: Record<string, string[]> = {
+  editor: ["sign", "rotate", "extract-text", "merge"],
+  sign: ["editor", "create", "merge", "rotate"],
+  rotate: ["merge", "editor", "pdf-to-image", "extract-text"],
+  "extract-text": ["editor", "pdf-to-image", "rotate", "merge"],
+  "photo-editor": ["remove-background", "crop", "watermark", "compressor"],
+  compressor: [
+    "resize",
+    "photo-editor",
+    "compress-to-20kb",
+    "remove-background",
+  ],
+};
 type Props = { params: Promise<{ category: string; slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -22,11 +46,12 @@ export async function generateMetadata(p: Props) {
   const t = await lookup(p),
     title = t.title,
     description =
-      t.id === "compressor"
+      summaries[t.id] ||
+      (t.id === "compressor"
         ? "Use the free image compressor to reduce JPG, PNG or WebP file size. Choose a KB limit, compare photo quality and download the result in your browser."
         : t.kb
           ? "Compress an image to " + t.kb + " KB or less. " + t.tip
-          : t.desc + " " + t.tip;
+          : t.desc + " " + t.tip);
   return {
     title,
     description,
@@ -190,21 +215,25 @@ export default async function Page(p: Props) {
       <Ad placement="article" />
       <h2>Related tools</h2>
       <Cards
-        items={tools
-          .filter(
-            (i) =>
-              i !== t &&
-              (t.category === "pdf"
-                ? i.category === "pdf"
-                : [
-                    t.kb ? "resize" : "compress-to-20kb",
-                    "compressor",
-                    "signature-resizer",
-                    "passport-photo",
-                    "jpg-to-png",
-                  ].includes(i.id)),
-          )
-          .slice(0, 4)}
+        items={
+          related[t.id]
+            ? tools.filter((i) => related[t.id].includes(i.id))
+            : tools
+                .filter(
+                  (i) =>
+                    i !== t &&
+                    (t.category === "pdf"
+                      ? i.category === "pdf"
+                      : [
+                          t.kb ? "resize" : "compress-to-20kb",
+                          "compressor",
+                          "signature-resizer",
+                          "passport-photo",
+                          "jpg-to-png",
+                        ].includes(i.id)),
+                )
+                .slice(0, 4)
+        }
       />
     </article>
   );

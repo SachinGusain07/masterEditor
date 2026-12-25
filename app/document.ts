@@ -13,6 +13,7 @@ export type Item = {
   picture?: HTMLImageElement;
 };
 export type Sheet = {
+  turn?: number;
   w: number;
   h: number;
   items: Item[];
@@ -162,6 +163,16 @@ export async function paint(s: Sheet, scale: number, base = false) {
       .split("\n")
       .forEach((row, j) => ctx.fillText(row, i.x, i.y + j * i.size * 1.25));
   }
+  if (s.turn && !base) {
+    const dest = document.createElement("canvas");
+    dest.width = s.turn === 180 ? canvas.width : canvas.height;
+    dest.height = s.turn === 180 ? canvas.height : canvas.width;
+    const c = dest.getContext("2d")!;
+    c.translate(dest.width / 2, dest.height / 2);
+    c.rotate((s.turn * Math.PI) / 180);
+    c.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+    return dest;
+  }
   return canvas;
 }
 export function encode(c: HTMLCanvasElement, type: string) {
@@ -174,7 +185,7 @@ export function encode(c: HTMLCanvasElement, type: string) {
   );
 }
 export async function build(sheets: Sheet[]) {
-  const { PDFDocument, rgb } = await import("pdf-lib"),
+  const { PDFDocument, rgb, degrees } = await import("pdf-lib"),
     doc = await PDFDocument.create();
   const sources = new Map<File, import("pdf-lib").PDFDocument>();
   for (const s of sheets) {
@@ -182,10 +193,13 @@ export async function build(sheets: Sheet[]) {
       if (!sources.has(s.file))
         sources.set(s.file, await PDFDocument.load(await s.file.arrayBuffer()));
       const [page] = await doc.copyPages(sources.get(s.file)!, [s.num! - 1]);
+      if (s.turn)
+        page.setRotation(degrees((page.getRotation().angle + s.turn) % 360));
       doc.addPage(page);
       continue;
     }
     const page = doc.addPage([s.w, s.h]);
+    if (s.turn) page.setRotation(degrees(s.turn));
     if (s.image || s.pdf || s.items.some((i) => i.picture)) {
       const bg = await paint(s, Math.min(2, 3200 / Math.max(s.w, s.h)), true);
       page.drawImage(

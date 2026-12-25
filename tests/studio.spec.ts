@@ -162,3 +162,63 @@ test("mobile export can be dismissed and reopened without visiting a promotion",
   expect((await pending).suggestedFilename()).toBe("mastereditor.png");
   await expect(dialog).toBeHidden();
 });
+test("rotate one page, extract source text and sign", async ({ page }) => {
+  const doc = await PDFDocument.create();
+  for (const text of ["First", "Second"])
+    doc.addPage().drawText(text, { x: 50, y: 400 });
+  await page.goto("/pdf/rotate");
+  await page
+    .getByLabel("Open documents")
+    .setInputFiles({
+      name: "two.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from(await doc.save()),
+    });
+  await page.getByText("↷ Right").click();
+  const result = await PDFDocument.load(await download(page, "Download PDF"));
+  expect(result.getPages().map((p) => p.getRotation().angle)).toEqual([90, 0]);
+  await page.getByRole("button", { name: "PDF to text", exact: true }).click();
+  await page.getByText("Read all pages").click();
+  expect((await download(page, "Download TXT")).toString()).toBe(
+    "First\n\nSecond",
+  );
+  await page.getByRole("button", { name: "Sign PDF", exact: true }).click();
+  const pad = page.getByLabel("Signature pad");
+  await pad.scrollIntoViewIfNeeded();
+  const rect = (await pad.boundingBox())!;
+  await page.mouse.move(rect.x + 12, rect.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(rect.x + 85, rect.y + 40, { steps: 6 });
+  await page.mouse.up();
+  await page.getByText("Insert signature").click();
+  await expect(
+    page.getByText("Click on the page to position the selected item."),
+  ).toBeVisible();
+  const signed = await PDFDocument.load(await download(page, "Download PDF"));
+  expect(signed.getPage(0).getRotation().angle).toBe(90);
+  expect(signed.getPage(0).node.Resources()?.toString()).toContain("XObject");
+});
+test("mobile layered photo export", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/image/photo-editor");
+  await page.getByLabel("Open image").setInputFiles("tests/fixtures/lake.png");
+  await page.getByText("Mono", { exact: true }).click();
+  await page.getByText("+ Add text").click();
+  await page.getByLabel("Photo caption").fill("Summer");
+  await page.getByLabel("Position selected layer").click();
+  await page.getByLabel("Add sticker ★").click();
+  await page.getByLabel(/Frame ·/).press("ArrowRight");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  const bytes = await download(page, "Download image");
+  const rgb = await page.evaluate(async (data) => {
+    const img = new Image();
+    img.src = "data:image/png;base64," + data;
+    await img.decode();
+    const c = document.createElement("canvas").getContext("2d")!;
+    c.drawImage(img, 0, 0);
+    return [...c.getImageData(0, 0, 1, 1).data];
+  }, bytes.toString("base64"));
+  expect(rgb).toEqual([255, 255, 255, 255]);
+});

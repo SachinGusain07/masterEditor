@@ -23,6 +23,7 @@ import {
   fresh,
   fonts,
 } from "./document";
+import Extras from "./pdf-extras";
 export default function Pdf({
   mode,
   transfer,
@@ -287,8 +288,18 @@ export default function Pdf({
                 style={{ width: zoom + "%" }}
                 onClick={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect(),
-                    x = ((e.clientX - rect.left) * page.w) / rect.width,
-                    y = ((e.clientY - rect.top) * page.h) / rect.height;
+                    u = (e.clientX - rect.left) / rect.width,
+                    v = (e.clientY - rect.top) / rect.height,
+                    [a, b] =
+                      page.turn === 90
+                        ? [v, 1 - u]
+                        : page.turn === 180
+                          ? [1 - u, 1 - v]
+                          : page.turn === 270
+                            ? [1 - v, u]
+                            : [u, v],
+                    x = a * page.w,
+                    y = b * page.h;
                   if (item) edit({ x: Math.round(x), y: Math.round(y) });
                   else {
                     const match = detected.find(
@@ -339,13 +350,19 @@ export default function Pdf({
           <div className="empty">
             <FilePlus2 size={58} />
             <h3>
-              {mode === "create"
-                ? "Start a blank document"
-                : mode === "image-to-pdf"
-                  ? "One page per image"
-                  : mode === "merge"
-                    ? "Combine or extract pages"
-                    : "Your document preview"}
+              {mode === "sign"
+                ? "Draw a signature"
+                : mode === "extract-text"
+                  ? "Open a PDF with selectable text"
+                  : mode === "rotate"
+                    ? "Rotate PDF pages"
+                    : mode === "create"
+                      ? "Start a blank document"
+                      : mode === "image-to-pdf"
+                        ? "One page per image"
+                        : mode === "merge"
+                          ? "Combine or extract pages"
+                          : "Your document preview"}
             </h3>
             <p>Open a file above or create a blank page.</p>
           </div>
@@ -372,6 +389,19 @@ export default function Pdf({
         {page && (
           <>
             {mode === "pdf-to-image" && exports}
+            <Extras
+              key={mode}
+              {...{ mode, pages, index, add }}
+              rotate={(degrees, all) =>
+                set(
+                  pages.map((p, j) =>
+                    all || j === index
+                      ? { ...p, turn: ((p.turn || 0) + degrees + 360) % 360 }
+                      : p,
+                  ),
+                )
+              }
+            />
             <div className="duo">
               <button onClick={() => add(line("New text"))}>
                 <Type />

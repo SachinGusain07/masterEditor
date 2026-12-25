@@ -1,4 +1,8 @@
 import {
+  Palette,
+  RotateCw,
+  FileText,
+  Signature,
   FilePenLine,
   Files,
   FilePlus2,
@@ -16,6 +20,10 @@ import {
   ImageDown,
 } from "lucide-react";
 export const icons = {
+  Palette,
+  RotateCw,
+  FileText,
+  Signature,
   FilePenLine,
   Files,
   FilePlus2,
@@ -45,7 +53,11 @@ const pageTitles: Record<string, string> = {
   "jpg-to-png": "JPG to PNG Converter – Convert JPEG Online",
   "remove-background": "Free Background Remover – Erase Photo BG Online",
   crop: "Image Cropper – Crop, Rotate & Flip Photos",
-  adjust: "Online Photo Editor – Brightness, Contrast & Color",
+  adjust: "Adjust Photo Brightness, Contrast & Color Online",
+  "photo-editor": "Free Online Photo Editor – Text, Stickers & Filters",
+  rotate: "Rotate PDF Pages Online – Left, Right or 180°",
+  "extract-text": "PDF to Text – Extract and Copy PDF Text Online",
+  sign: "Sign PDF Online – Draw Your Signature for Free",
   watermark: "Add a Text Watermark to Photos Online",
   convert: "Image Converter – JPG, PNG & WebP Online",
   editor: "Free PDF Editor – Edit PDF Text & Add Images",
@@ -56,7 +68,11 @@ const pageTitles: Record<string, string> = {
 };
 // Short directory labels are also exact-match shortcuts in the tool finder.
 const actions: Record<string, string> = {
-  "master-editor": "Photo editor",
+  "master-editor": "Master Editor",
+  "photo-editor": "Edit photo",
+  rotate: "Rotate PDF",
+  "extract-text": "PDF to text",
+  sign: "Sign PDF",
   compressor: "Compress image",
   resize: "Resize photo",
   "signature-resizer": "Resize signature",
@@ -109,9 +125,11 @@ function tool(
           : ["jpeg", "png", "webp"],
     outputs:
       category === "pdf"
-        ? id === "pdf-to-image"
-          ? ["png", "jpeg"]
-          : ["pdf"]
+        ? id === "extract-text"
+          ? ["txt"]
+          : id === "pdf-to-image"
+            ? ["png", "jpeg"]
+            : ["pdf"]
         : id === "jpg-to-png"
           ? ["png"]
           : ["jpeg", "webp", "png"],
@@ -241,7 +259,7 @@ export const tools = [
   tool(
     "editor",
     "PDF Editor",
-    "Edit PDF text, insert images and add notes.",
+    "Edit PDF text, draw a signature, rotate pages and add images.",
     "FilePenLine",
     "pink",
     "Choose a detected text line, type a replacement and check its position. Edited pages flatten their original content. New text stays selectable.",
@@ -293,15 +311,75 @@ export const tools = [
     0,
     true,
   ),
+  tool(
+    "photo-editor",
+    "Photo Editor",
+    "Add text, stickers, filters and frames to photos in your browser.",
+    "Palette",
+    "purple",
+    "Choose a filter, add a caption or sticker and position it on the photo. Save as JPG, PNG or WebP.",
+    "image",
+    0,
+    true,
+  ),
+  tool(
+    "rotate",
+    "Rotate PDF",
+    "Turn one PDF page or the whole document without reprinting it.",
+    "RotateCw",
+    "blue",
+    "Choose a direction, check the preview and download the corrected PDF.",
+    "pdf",
+    0,
+    true,
+  ),
+  tool(
+    "extract-text",
+    "PDF Text Extractor",
+    "Copy selectable PDF text or download it as a plain text file.",
+    "FileText",
+    "green",
+    "Extract the current page or the whole PDF. Check the reading order before saving the text.",
+    "pdf",
+    0,
+    true,
+  ),
+  tool(
+    "sign",
+    "Sign PDF",
+    "Draw a signature, position it on a PDF page and download a signed copy.",
+    "Signature",
+    "orange",
+    "Use your finger or mouse to sign. Place the signature on the page, adjust its width and save the PDF.",
+    "pdf",
+    0,
+    true,
+  ),
 ];
 export type Tool = (typeof tools)[number];
-export const featured = [0, 10, 15, 17, 1, 2, 3, 18].map((i) => tools[i]);
+export const featured = [
+  "compressor",
+  "remove-background",
+  "editor",
+  "photo-editor",
+  "resize",
+  "signature-resizer",
+  "image-to-pdf",
+  "pdf-to-image",
+].map((id) => tools.find((t) => t.id === id)!);
 export const base =
   process.env.NEXT_PUBLIC_SITE_URL || "https://mastereditor.in";
 
 const shortcuts: Record<string, string[]> = {
-  "master-editor": [
-    "editor",
+  "master-editor": ["editor", "all in one editor"],
+  rotate: ["pdf rotator", "turn pdf"],
+  "extract-text": ["pdf to txt", "copy text from pdf", "extract pdf text"],
+  sign: ["draw signature", "sign document", "pdf signer"],
+  "photo-editor": [
+    "photo editor",
+    "add text to photo",
+    "sticker",
+    "filters",
     "edit photo",
     "edit image",
     "image editor",

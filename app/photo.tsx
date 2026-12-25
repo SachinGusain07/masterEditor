@@ -27,7 +27,10 @@ import {
   SplitSquareHorizontal,
 } from "lucide-react";
 const cached = new WeakMap<File, { key: string; image: HTMLCanvasElement }>();
+import { emptyArt } from "./artwork";
+import Decorate from "./decorate";
 const defaults = {
+  art: emptyArt,
   strokes: [] as Stroke[],
   format: "jpeg" as Options["format"],
   quality: 78,
@@ -176,6 +179,8 @@ export default function Photo({
 }) {
   const [brush, selectBrush] = useState<BrushMode | null>(null),
     [diameter, width] = useState(6);
+  const photoMode = mode === "photo-editor",
+    [activeLayer, selectLayer] = useState(-1);
   const removing = mode === "remove-background";
   const [source, set] = useState<Source>(),
     [result, finish] = useState<Source & { settings: Settings }>(),
@@ -188,6 +193,7 @@ export default function Photo({
     seq = useRef(0),
     stage = useRef<HTMLDivElement>(null);
   function edit(p: Partial<Settings>) {
+    if (photoMode) slide(0);
     const edits = [...history.slice(0, index + 1), { ...s, ...p }];
     const next = edits.length > 40 ? [edits[0], ...edits.slice(-39)] : edits;
     save(next);
@@ -219,7 +225,8 @@ export default function Photo({
         },
       ]);
       go(0);
-      slide(50);
+      selectLayer(-1);
+      slide(photoMode ? 0 : 50);
     } catch {
       if (id === seq.current)
         warn(
@@ -586,23 +593,55 @@ export default function Photo({
                 src={out.url}
               />
             )}
-            <span>Original</span>
-            <span>
-              {busy
-                ? "Processing…"
-                : mode === "compressor"
-                  ? "Compressed"
-                  : "Edited"}
-            </span>
-            <i style={{ left: split + "%" }}>
-              <ArrowLeftRight />
-            </i>
-            <input
-              aria-label="Compare before and after"
-              type="range"
-              value={split}
-              onChange={(e) => slide(+e.target.value)}
-            />
+            {photoMode && s.art.layers[activeLayer] ? (
+              <button
+                className="placeLayer"
+                aria-label="Position selected layer"
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect(),
+                    k = Math.min(r.width / s.w, r.height / s.h);
+                  const pct = (d: number, n: number) =>
+                    Math.max(
+                      0,
+                      Math.min(100, Math.round(50 + (d * 100) / (n * k))),
+                    );
+                  edit({
+                    art: {
+                      ...s.art,
+                      layers: s.art.layers.map((l, i) =>
+                        i === activeLayer
+                          ? {
+                              ...l,
+                              x: pct(e.clientX - r.left - r.width / 2, s.w),
+                              y: pct(e.clientY - r.top - r.height / 2, s.h),
+                            }
+                          : l,
+                      ),
+                    },
+                  });
+                }}
+              />
+            ) : (
+              <>
+                <span>Original</span>
+                <span>
+                  {busy
+                    ? "Processing…"
+                    : mode === "compressor"
+                      ? "Compressed"
+                      : "Edited"}
+                </span>
+                <i style={{ left: split + "%" }}>
+                  <ArrowLeftRight />
+                </i>
+                <input
+                  aria-label="Compare before and after"
+                  type="range"
+                  value={split}
+                  onChange={(e) => slide(+e.target.value)}
+                />
+              </>
+            )}
           </div>
         )}
         <div className="stats" aria-live="polite">
@@ -716,7 +755,40 @@ export default function Photo({
             {range("y", "Vertical")}
           </>
         )}
-        {mode === "adjust" && (
+        {photoMode && (
+          <>
+            <div className="filterPresets">
+              {Object.entries({
+                Original: [100, 100, 100],
+                Mono: [100, 115, 0],
+                Vivid: [105, 115, 145],
+                Soft: [112, 90, 85],
+              }).map(([name, [light, contrast, saturation]]) => (
+                <button
+                  key={name}
+                  aria-pressed={
+                    light === s.light &&
+                    contrast === s.contrast &&
+                    saturation === s.saturation
+                  }
+                  onClick={() => edit({ light, contrast, saturation })}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <Decorate
+              art={s.art}
+              change={(art) => edit({ art })}
+              active={activeLayer}
+              select={selectLayer}
+            />
+            {s.art.layers[activeLayer] && (
+              <button onClick={() => selectLayer(-1)}>Done positioning</button>
+            )}
+          </>
+        )}
+        {(photoMode || mode === "adjust") && (
           <>
             {range("light", "Brightness", 0, 200)}
             {range("contrast", "Contrast", 0, 200)}
@@ -790,6 +862,24 @@ export default function Photo({
               />{" "}
               Replace with solid color
             </label>
+            <div className="filterPresets">
+              {Object.entries({
+                Transparent: "",
+                White: "#ffffff",
+                Blue: "#2474cd",
+                Black: "#000000",
+              }).map(([name, bg]) => (
+                <button
+                  key={name}
+                  onClick={() => {
+                    slide(0);
+                    edit({ fill: !!bg, bg: bg || s.bg, format: "png" });
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
             {s.fill && (
               <input
                 aria-label="Background"

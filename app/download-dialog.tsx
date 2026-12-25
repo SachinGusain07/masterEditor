@@ -67,7 +67,7 @@ export default function DownloadDialog() {
         >
           <X size={19} />
         </button>
-        <h2 id="exportHeading">Your file is ready</h2>
+        <strong id="exportHeading">Your file is ready</strong>
         <p>{file?.name}</p>
         <aside className="exportPromo" aria-label="Advertisement">
           <small>{sponsor ? "Advertisement" : "Master Editor promotion"}</small>

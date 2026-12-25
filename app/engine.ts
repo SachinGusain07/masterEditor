@@ -1,7 +1,9 @@
+import { artwork, drawArtwork } from "./artwork";
 import { z } from "zod";
 const dimensions = z.number().int().min(1).max(8192);
 export const options = z
   .object({
+    art: artwork.optional(),
     w: dimensions,
     h: dimensions,
     format: z.enum(["jpeg", "png", "webp"]),
@@ -64,6 +66,7 @@ export async function render(
     }
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(bitmap, ...rect, 0, 0, w, h);
+    if (o.art) drawArtwork(ctx, w, h, o.art);
     let lo = 1,
       hi = o.quality,
       q = hi,

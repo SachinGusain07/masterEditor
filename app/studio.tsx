@@ -3,6 +3,10 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { tools } from "./registry";
 import {
+  Palette,
+  RotateCw,
+  FileText,
+  Signature,
   Zap,
   Scaling,
   Crop,
@@ -25,6 +29,7 @@ const Pdf = dynamic(() => import("./pdf"), {
 });
 const menu = [
   ["compressor", "Compress", Zap],
+  ["photo-editor", "Photo editor", Palette],
   ["resize", "Resize", Scaling],
   ["crop", "Crop & rotate", Crop],
   ["remove-background", "Remove BG", ScanLine],
@@ -32,11 +37,15 @@ const menu = [
   ["watermark", "Watermark", Stamp],
   ["convert", "Convert", RefreshCw],
   ["editor", "Edit PDF", FilePenLine],
+  ["sign", "Sign PDF", Signature],
+  ["rotate", "Rotate PDF", RotateCw],
+  ["extract-text", "PDF to text", FileText],
   ["create", "Create PDF", FilePlus2],
   ["image-to-pdf", "Image to PDF", Images],
   ["pdf-to-image", "PDF to image", FileImage],
   ["merge", "Merge & split", Files],
 ] as const;
+const boundary = menu.findIndex(([id]) => id === "editor");
 export default function Studio({
   initial = "compressor",
 }: {
@@ -54,7 +63,7 @@ export default function Studio({
           <div key={title}>
             <h3>{title}</h3>
             {menu
-              .slice(i ? 7 : 0, i ? undefined : 7)
+              .slice(i ? boundary : 0, i ? undefined : boundary)
               .map(([id, name, Icon]) => (
                 <button
                   key={id}
@@ -97,7 +106,9 @@ export default function Studio({
             <ArrowUpRight size={15} />
           </a>
         </div>
-        {seen.some((id) => menu.slice(0, 7).some((m) => m[0] === id)) && (
+        {seen.some((id) =>
+          menu.slice(0, boundary).some((m) => m[0] === id),
+        ) && (
           <div hidden={pdf}>
             <Photo
               send={(file) => {
@@ -112,7 +123,7 @@ export default function Studio({
             />
           </div>
         )}
-        {seen.some((id) => menu.slice(7).some((m) => m[0] === id)) && (
+        {seen.some((id) => menu.slice(boundary).some((m) => m[0] === id)) && (
           <div hidden={!pdf}>
             <Pdf
               transfer={transfer}

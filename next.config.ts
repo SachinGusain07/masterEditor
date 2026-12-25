@@ -7,6 +7,17 @@ const config: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/photo-editor",
+        destination: "/image/photo-editor",
+        permanent: true,
+      },
+      {
+        source: "/remove-background",
+        destination: "/bgremover",
+        permanent: true,
+      },
+      { source: "/pdf-editor", destination: "/pdf/editor", permanent: true },
+      {
         source: "/image/remove-background",
         destination: "/bgremover",
         permanent: true,
