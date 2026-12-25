@@ -7,7 +7,16 @@ import "./studio.css";
 import "./master.css";
 export const metadata = {
   metadataBase: new URL(base),
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  verification: {
+    google: Array.from(
+      new Set([
+        "sLN42GIqWN6fRP2malw1nSK2RBIXSBirUUWA1V545Ew",
+        ...(process.env.GOOGLE_SITE_VERIFICATION
+          ? [process.env.GOOGLE_SITE_VERIFICATION]
+          : []),
+      ]),
+    ),
+  },
   robots: {
     index:
       process.env.NOINDEX !== "1" &&
