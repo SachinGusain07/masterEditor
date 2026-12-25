@@ -37,6 +37,23 @@ export const categories = {
 };
 export const sizes = [10, 20, 50, 100, 200];
 export const maxBytes = 20000000;
+const pageTitles: Record<string, string> = {
+  compressor: "Free Image Compressor – Reduce JPG, PNG & WebP Size",
+  resize: "Image Resizer – Resize Photos by Pixels Online",
+  "signature-resizer": "Signature Resizer for Exam Forms – Resize to KB",
+  "passport-photo": "Passport Size Photo Maker – Crop & Resize Online",
+  "jpg-to-png": "JPG to PNG Converter – Convert JPEG Online",
+  "remove-background": "Free Background Remover – Erase Photo BG Online",
+  crop: "Image Cropper – Crop, Rotate & Flip Photos",
+  adjust: "Online Photo Editor – Brightness, Contrast & Color",
+  watermark: "Add a Text Watermark to Photos Online",
+  convert: "Image Converter – JPG, PNG & WebP Online",
+  editor: "Free PDF Editor – Edit PDF Text & Add Images",
+  create: "Create a PDF Online – Free PDF Maker",
+  "image-to-pdf": "Image to PDF Converter – Combine JPG & PNG",
+  "pdf-to-image": "PDF to Image Converter – Save JPG or PNG",
+  merge: "Merge & Split PDF – Combine Files or Extract Pages",
+};
 function tool(
   id: string,
   name: string,
@@ -60,7 +77,10 @@ function tool(
     category,
     kb,
     url,
-    title: name + " Online Free | Master Editor",
+    title:
+      (kb
+        ? "Compress Image to " + kb + " KB Online Free"
+        : pageTitles[id] || name) + " | Master Editor",
     inputs:
       category === "pdf" && id !== "image-to-pdf"
         ? ["pdf"]
@@ -84,7 +104,7 @@ export const tools = [
   tool(
     "compressor",
     "Image Compressor",
-    "Reduce image size with custom quality and file limits.",
+    "Compress JPG, PNG or WebP images to a smaller file size in KB.",
     "Shrink",
     "blue",
     "Choose a smaller quality setting for web photos. For a strict upload limit, also set a maximum size.",
@@ -119,7 +139,9 @@ export const tools = [
     tool(
       "compress-to-" + k + "kb",
       "Compress to " + k + " KB",
-      "Reduce an image to " + k + " KB or less.",
+      "Compress an image to " +
+        k +
+        " KB or less. Check the final photo size and dimensions before downloading.",
       "ImageDown",
       ["pink", "blue", "purple", "orange", "green"][i],
       [
@@ -262,7 +284,7 @@ export function match(query: string) {
     tool(
       "master-editor",
       "Master Editor",
-      "All-in-one photo and PDF studio",
+      "All-in-one image editor, photo and PDF studio",
       "SlidersHorizontal",
       "blue",
       "",
@@ -279,12 +301,15 @@ export function match(query: string) {
         .every((word) =>
           clean(
             t.name +
+              (t.id === "compressor"
+                ? " photo compressor reduce image file size"
+                : "") +
               " " +
               t.category +
               " " +
               t.desc +
               (t.id === "remove-background"
-                ? " bgremover erase restore cutout"
+                ? " bgremover image bg remover erase restore cutout transparent png"
                 : "") +
               " " +
               (t.kb ? "photo compress image" : ""),

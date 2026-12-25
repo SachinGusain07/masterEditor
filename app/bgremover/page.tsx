@@ -2,9 +2,9 @@ import Photo from "../photo";
 import { Ad } from "../services";
 import { base, tools } from "../registry";
 import { Cards } from "../cards";
-const title = "Free Background Remover – Auto & Manual Eraser | Master Editor";
+const title = tools.find((t) => t.id === "remove-background")!.title;
 const description =
-  "Remove portrait backgrounds in your browser. Use erase and restore brushes for precise edge cleanup and download a transparent PNG without signing up.";
+  "Use the free image BG remover to cut out portraits, erase backgrounds by hand and download a transparent PNG. No sign-up or server upload.";
 export const metadata = {
   title,
   description,
@@ -52,8 +52,8 @@ export default function Remover() {
       </div>
       <h1>Background Remover</h1>
       <p>
-        Remove a portrait background automatically or paint out any area by
-        hand.
+        Use this free BG remover to cut out portraits automatically or erase a
+        background by hand. Download a transparent PNG.
       </p>
       <section className="studio cutstudio">
         <Photo mode="remove-background" />
@@ -92,6 +92,31 @@ export default function Remover() {
           inside the subject may also disappear, so restore those areas by hand.
         </p>
       </details>
+      <section className="howto">
+        <h2>Which background removal method works best?</h2>
+        <h3>Profile photos and portraits</h3>
+        <p>
+          Choose Auto remove to separate a person from a busy background. Zoom
+          in around hair, ears and shoulders. If a strand disappears, select
+          Restore and use a small brush. Compare the edges against a dark and a
+          light background before saving.
+        </p>
+        <h3>Product photos and logos</h3>
+        <p>
+          For a product photographed against a plain wall, choose Color and
+          match the wall color. Start with low tolerance. If a white label
+          disappears along with the wall, paint the label back with Restore. For
+          a patterned backdrop, start with Erase instead.
+        </p>
+        <h3>Why does my transparent image have a white background?</h3>
+        <p>
+          Some viewers display transparent areas on white. Check the
+          checkerboard in the preview, turn off the solid fill and choose PNG.
+          If you need a smaller file, use the{" "}
+          <a href="/image/compressor">image compressor</a> and keep PNG or WebP
+          selected to preserve transparency.
+        </p>
+      </section>
       <h2>Related tools</h2>
       <Cards
         items={tools.filter((t) =>

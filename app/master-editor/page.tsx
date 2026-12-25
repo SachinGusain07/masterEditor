@@ -1,7 +1,7 @@
 import Studio from "../studio";
 import { Ad } from "../services";
 import { base, tools } from "../registry";
-const title = "Master Editor – All-in-One Image & PDF Editor";
+const title = "Master Editor – Free Online Photo Editor & PDF Tools";
 const description =
   "Compress, crop and remove backgrounds, then turn images into PDF pages. Edit text and organize documents in one private browser workspace.";
 export const metadata = {
@@ -31,6 +31,13 @@ export default function Workspace() {
       <Studio />
       <Ad placement="master" />
       <section className="wrap group">
+        <h2>Edit photos and PDFs in one workspace</h2>
+        <p>
+          Use the image compressor for a single file size limit. Choose this
+          workspace when several edits need to stay together. For example, crop
+          a portrait, remove the background and resize the cutout without
+          downloading a new copy between steps.
+        </p>
         <h2>From photo to PDF</h2>
         <p>
           Choose an image, apply your edits, then select Add result to PDF.

@@ -479,3 +479,27 @@
     font-size: 11px;
   }
 }
+
+.howto {
+  max-width: 76ch;
+  margin: 30px 0;
+}
+.howto p {
+  line-height: 1.75;
+  margin: 8px 0 14px;
+}
+.howto a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.limits {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.howto h3 {
+  margin-top: 22px;
+}

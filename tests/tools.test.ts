@@ -39,3 +39,8 @@ test("reject invalid types and lengths", () => {
     false,
   );
 });
+
+test("find tools by common search phrases", () => {
+  expect(match("image bg remover")[0].url).toBe("/bgremover");
+  expect(match("photo compressor")[0].url).toBe("/image/compressor");
+});

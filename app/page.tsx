@@ -38,7 +38,7 @@ export default function Home() {
           <br />
           <span>Extraordinary simplicity.</span>
         </h1>
-        <p>Free image, PDF and exam tools. Edit files right in your browser.</p>
+        <p>Compress images, remove backgrounds and edit PDFs for free.</p>
         <Finder />
         <div className="trust">
           <span>
@@ -108,6 +108,17 @@ export default function Home() {
         </section>
         <section id="guides">
           <h2>Quick guides</h2>
+          <details>
+            <summary>Which is the best editor for my task?</summary>
+            <p>
+              For a photo that exceeds an upload limit, use the{" "}
+              <a href="/image/compressor">free image compressor</a>. For a
+              transparent profile picture, start with the{" "}
+              <a href="/bgremover">image BG remover</a>. If you need to crop
+              photos, add a watermark and assemble a PDF in one session, open{" "}
+              <a href="/master-editor">Master Editor</a>.
+            </p>
+          </details>
           <details>
             <summary>How do I change existing text in a PDF?</summary>
             <p>

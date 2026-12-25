@@ -1,3 +1,4 @@
+import { ToolGuide } from "../../guides";
 import Studio from "../../studio";
 import { notFound } from "next/navigation";
 import { tools, base, categories } from "../../registry";
@@ -20,7 +21,12 @@ async function lookup({ params }: Props) {
 export async function generateMetadata(p: Props) {
   const t = await lookup(p),
     title = t.title,
-    description = t.desc + " " + t.tip;
+    description =
+      t.id === "compressor"
+        ? "Use the free image compressor to reduce JPG, PNG or WebP file size. Choose a KB limit, compare photo quality and download the result in your browser."
+        : t.kb
+          ? "Compress an image to " + t.kb + " KB or less. " + t.tip
+          : t.desc + " " + t.tip;
   return {
     title,
     description,
@@ -96,7 +102,11 @@ export default async function Page(p: Props) {
         </>
       )}
       <Ad />
-      <h2>How to use {t.name}</h2>
+      <h2>
+        {t.kb
+          ? "How to compress an image to " + t.kb + " KB"
+          : "How to use " + t.name}
+      </h2>
       <ol className="list-decimal pl-6">
         <li>
           {t.category === "pdf" ? (
@@ -124,6 +134,7 @@ export default async function Page(p: Props) {
           the file, check the result and download it.
         </li>
       </ol>
+      <ToolGuide tool={t} />
       <h2>Frequently asked questions</h2>
       {t.studio ? (
         <details>

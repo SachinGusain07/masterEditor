@@ -86,13 +86,28 @@ test("desktop directory", async ({ page }) => {
 test("published routes, sitemap, robots and metadata", async ({ request }) => {
   const map = await (await request.get("/sitemap.xml")).text();
   expect((await request.get("/robots.txt")).ok()).toBeTruthy();
+  const titles = new Set<string>(),
+    descriptions = new Set<string>();
   for (const t of tools) {
     expect(map).toContain(t.url);
     const html = await (await request.get(t.url)).text();
     expect(html).toContain(
       'rel="canonical" href="https://mastereditor.in' + t.url + '"',
     );
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
+    const desc =
+      html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? "";
+    expect(title).toContain("Master Editor");
+    expect(desc.length).toBeGreaterThan(45);
+    titles.add(title);
+    descriptions.add(desc);
+    expect(html).toContain('class="howto"');
+    if (t.kb) expect(title).toContain("Compress Image to " + t.kb + " KB");
+    if (t.id === "remove-background")
+      expect(desc).toContain("image BG remover");
     expect(html).toContain("<h1>" + t.name.replaceAll("&", "&amp;") + "</h1>");
   }
+  expect(titles.size).toBe(tools.length);
+  expect(descriptions.size).toBe(tools.length);
   expect((await request.get("/pdf/unknown")).status()).toBe(404);
 });
