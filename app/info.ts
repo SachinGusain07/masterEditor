@@ -5,7 +5,7 @@ export const info: Record<string, [string, string]> = {
   ],
   privacy: [
     "Privacy & cookies",
-    "Files and results remain in browser memory while editing. Downloads stay on your device. We store your theme preference in local storage. Your hosting connection exposes request information such as IP address and page URL to the host. When enabled, Google AdSense and its partners may use cookies, IP addresses and browser or page information to deliver, personalize and measure ads. Use the privacy choices shown in your region to manage consent. Optional Google Analytics is separate. Your documents and images are not sent as advertising or analytics events. Avoid including personal information in URLs.",
+    "Files and results remain in browser memory while editing. Downloads stay on your device. Cloud imports fetch a link directly from its host, which sees your IP and the requested URL. OCR runs locally and may cache language models. The separate certificate page processes your signing key and password locally without ads or analytics. We store your theme preference in local storage. Your hosting connection exposes request information such as IP address and page URL to the host. When enabled, Google AdSense and its partners may use cookies, IP addresses and browser or page information to deliver, personalize and measure ads. Use the privacy choices shown in your region to manage consent. Optional Google Analytics is separate. Your documents and images are not sent as advertising or analytics events. Avoid including personal information in URLs.",
   ],
   terms: [
     "Terms of use",

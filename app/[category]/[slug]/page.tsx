@@ -12,9 +12,9 @@ const summaries: Record<string, string> = {
     "Edit photos online for free. Add text to a photo, move stickers, adjust colors and apply frames or filters. Download a JPG, PNG or WebP.",
   rotate:
     "Rotate a PDF left, right or 180 degrees. Fix one sideways page or turn the entire document, preview the result and download your PDF.",
-  sign: "Sign a PDF online for free. Draw a signature with your mouse or finger, place it on the page and download your PDF with a visible signature.",
+  sign: "Sign a PDF online. Draw a visible signature or use your P12 or PFX certificate to digitally sign a final PDF in your browser.",
   "extract-text":
-    "Convert PDF to text online. Copy selectable text from a single page or download all pages as a TXT file. Works locally with text-based PDFs.",
+    "Convert PDF to text online. Read scanned PDFs and photos with English or Hindi OCR, correct errors and save a TXT file.",
 };
 const related: Record<string, string[]> = {
   editor: ["sign", "rotate", "extract-text", "merge"],

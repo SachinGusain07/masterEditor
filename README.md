@@ -2,6 +2,13 @@
 
 Use Node 24 and npm. Run `npm ci` (or `npm install`) and `npm run dev`, then open http://localhost:3000. Next uses Webpack because the local sandbox blocked Turbopack's child-process connections. No database, account or upload service is needed.
 
+## Import, OCR and certificate signing
+
+- Cloud import uses browser fetch for HTTPS links, including Dropbox shared file URLs. Hosts must permit cross-origin reads. For private accounts use the device file picker with a synced cloud folder.
+- Open /pdf/extract-text for local English and Hindi OCR on printed documents. Results can be corrected before copying or exporting TXT. Save the result before switching pages.
+- Finish edits and export first. From /pdf/sign open /certificate.html in a separate tab to apply a digital signature with a local PKCS#12 file. The standalone signing page has no advertising or analytics. Keep it free of injected scripts. Certificate trust is checked by the recipient's PDF reader.
+- Run npm ci with lifecycle scripts enabled before building. The postinstall script bundles the signing code and copies the OCR worker, WebAssembly loaders and language files to public/runtime. Serve that directory and public/certificate.html with the app, including on Nginx deployments. The signing test uses OpenSSL on PATH or Git for Windows.
+
 ## Checks
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npm run e2e`. Playwright starts a production server on port 3198. Use installed Edge on Windows or install Chromium with `npx playwright install --with-deps chromium` on Linux. Run `npm start` to serve an existing build. Use `npm audit` before release. Test on physical phones and Safari before promising compatibility.

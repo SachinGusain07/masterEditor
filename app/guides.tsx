@@ -152,14 +152,14 @@ const guides: Record<string, Guide> = {
     "How to copy text from PDF pages",
     "Choose a page and extract its text to check the results. For longer documents, extract all pages and save a UTF-8 text file. Tables and columns may need rearranging.",
     "Why is there no text in my scan?",
-    "A photograph of a document contains pixels. This extractor reads embedded text from source pages, not handwriting or scanned images. It excludes changes you have made in the editor.",
+    "Use OCR page for a scan or image. Choose English, Hindi or both, then correct the recognized text before downloading. Embedded text extraction reads the source PDF. OCR reads the visible page.",
     "editor",
   ],
   sign: [
     "Add a handwritten signature to a PDF",
     "Choose the page with the signature field. Draw your name in the signature pad and insert it. Click the page to move the signature to the right place and adjust its width before saving.",
     "Is this a certificate-based digital signature?",
-    "No. The signature is a visual mark. It does not verify identity or protect against changes. Check whether your recipient requires a certificate before using it.",
+    "A drawn signature is a visual mark. For a digital signature, download your edited PDF and use the certificate link to sign the final file with your P12 or PFX. Verify the result in a PDF reader.",
     "editor",
   ],
   merge: [

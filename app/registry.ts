@@ -336,7 +336,7 @@ export const tools = [
   tool(
     "extract-text",
     "PDF Text Extractor",
-    "Copy selectable PDF text or download it as a plain text file.",
+    "Copy PDF text or use English and Hindi OCR for scanned pages.",
     "FileText",
     "green",
     "Extract the current page or the whole PDF. Check the reading order before saving the text.",
@@ -347,7 +347,7 @@ export const tools = [
   tool(
     "sign",
     "Sign PDF",
-    "Draw a signature, position it on a PDF page and download a signed copy.",
+    "Draw a signature or sign a final PDF with a P12 or PFX certificate.",
     "Signature",
     "orange",
     "Use your finger or mouse to sign. Place the signature on the page, adjust its width and save the PDF.",
@@ -373,8 +373,21 @@ export const base =
 const shortcuts: Record<string, string[]> = {
   "master-editor": ["editor", "all in one editor"],
   rotate: ["pdf rotator", "turn pdf"],
-  "extract-text": ["pdf to txt", "copy text from pdf", "extract pdf text"],
-  sign: ["draw signature", "sign document", "pdf signer"],
+  "extract-text": [
+    "ocr",
+    "scan to text",
+    "image to text",
+    "pdf to txt",
+    "copy text from pdf",
+    "extract pdf text",
+  ],
+  sign: [
+    "digital signature",
+    "certificate",
+    "draw signature",
+    "sign document",
+    "pdf signer",
+  ],
   "photo-editor": [
     "photo editor",
     "add text to photo",

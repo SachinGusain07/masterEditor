@@ -1,4 +1,5 @@
 "use client";
+import Cloud from "./cloud";
 import { prepareLink } from "./download";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -329,7 +330,7 @@ export default function Photo({
   }
   const [batch, queue] = useState<File[]>([]),
     [packing, pack] = useState(0);
-  function pick(list: FileList | null) {
+  function pick(list: FileList | File[] | null) {
     const files = Array.from(list || []);
     if (!files.length) return;
     if (files.length > 20 || files.reduce((n, f) => n + f.size, 0) > 60000000)
@@ -426,6 +427,7 @@ export default function Photo({
             }}
           />
         </label>
+        <Cloud open={(file) => pick([file])} />
         {error && <p role="alert">{error}</p>}
         <small>
           <LockKeyhole size={15} /> Your images stay on this device

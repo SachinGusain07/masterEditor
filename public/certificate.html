@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign a PDF with a certificate | Master Editor</title>
+    <style>
+      body {
+        color: #edf5ff;
+        background: #071425;
+        font: 16px/1.6 system-ui;
+        margin: 6vh auto;
+        padding: 0 5%;
+        max-width: 560px;
+      }
+      form {
+        display: grid;
+        gap: 18px;
+        background: #11243b;
+        border: 1px solid #29405f;
+        border-radius: 20px;
+        padding: 6%;
+      }
+      input,
+      button,
+      a[download] {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #537197;
+        font: inherit;
+        color: inherit;
+        background: #071425;
+      }
+      a {
+        color: #77deff;
+      }
+      button,
+      a[download] {
+        background: #40e0bb;
+        color: #052330;
+        text-align: center;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <script defer src="/runtime/certificate.js"></script>
+  </head>
+  <body>
+    <a href="/pdf/sign">← Master Editor</a>
+    <h1>Sign with a certificate</h1>
+    <p>
+      Choose your final PDF and your own signing certificate with its private
+      key. Signing runs locally. This page loads no ads or analytics.
+    </p>
+    <form autocomplete="off">
+      <label
+        >Final PDF · up to 50 MB<input
+          required
+          id="doc"
+          type="file"
+          accept=".pdf"
+      /></label>
+      <label
+        >PKCS#12 certificate · P12 or PFX<input
+          required
+          id="cert"
+          type="file"
+          accept=".p12,.pfx"
+      /></label>
+      <label
+        >Certificate password<input
+          id="pass"
+          type="password"
+          autocomplete="off"
+      /></label>
+      <label
+        >Reason (optional, visible in PDF)<input id="reason" maxlength="120"
+      /></label>
+      <button>Sign PDF locally</button><output role="status"></output>
+      <a hidden download="signed.pdf">Download signed PDF</a>
+    </form>
+    <p>
+      This adds an invisible digital signature. Add any visible marks first.
+      Check the signature and certificate trust in your PDF reader before
+      sharing. Editing the signed file can invalidate the signature.
+    </p>
+  </body>
+</html>

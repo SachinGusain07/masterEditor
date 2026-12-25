@@ -1,4 +1,5 @@
 "use client";
+import Cloud from "./cloud";
 import { prepareLink } from "./download";
 import { useState, useRef, useEffect } from "react";
 import { track } from "./services";
@@ -160,34 +161,39 @@ export default function Editor({ tool: t }: { tool: Tool }) {
     <MotionConfig reducedMotion="user">
       <div className="panel editor" google-side-rail-overlap="false">
         {!source ? (
-          <motion.label
-            animate={{ scale: drag ? 0.985 : 1 }}
-            className="drop"
-            onDragOver={(e) => {
-              e.preventDefault();
-              hover(true);
-            }}
-            onDragLeave={() => hover(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              hover(false);
-              if (!pass) load(e.dataTransfer.files[0]);
-            }}
-          >
-            <CloudUpload size={54} />
-            <strong>{pass ? "Reading image…" : "Drop an image here"}</strong>
-            <span className="btn">Choose image</span>
-            <p>{t.inputs.join(" · ").toUpperCase()} · Up to 20 MB and 16 MP</p>
-            <input
-              disabled={!!pass}
-              type="file"
-              accept={t.inputs.map((i) => "image/" + i).join(",")}
-              onChange={(e) => {
-                load(e.target.files?.[0]);
-                e.target.value = "";
+          <>
+            <motion.label
+              animate={{ scale: drag ? 0.985 : 1 }}
+              className="drop"
+              onDragOver={(e) => {
+                e.preventDefault();
+                hover(true);
               }}
-            />
-          </motion.label>
+              onDragLeave={() => hover(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                hover(false);
+                if (!pass) load(e.dataTransfer.files[0]);
+              }}
+            >
+              <CloudUpload size={54} />
+              <strong>{pass ? "Reading image…" : "Drop an image here"}</strong>
+              <span className="btn">Choose image</span>
+              <p>
+                {t.inputs.join(" · ").toUpperCase()} · Up to 20 MB and 16 MP
+              </p>
+              <input
+                disabled={!!pass}
+                type="file"
+                accept={t.inputs.map((i) => "image/" + i).join(",")}
+                onChange={(e) => {
+                  load(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+            </motion.label>
+            <Cloud open={load} />
+          </>
         ) : (
           <motion.div
             className="work"

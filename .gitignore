@@ -29,3 +29,4 @@ coverage/
 out/
 dist/
 playwright/.cache/
+*.pfx

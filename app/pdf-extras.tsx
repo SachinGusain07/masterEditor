@@ -1,3 +1,4 @@
+import OCR from "./ocr";
 import { useRef, useState } from "react";
 import { line, save, type Sheet, type Item } from "./document";
 export default function Extras({
@@ -166,7 +167,9 @@ function Extract({ pages, page }: { pages: Sheet[]; page: Sheet }) {
   }
   return (
     <>
-      <p>Reads embedded PDF text before edits. Scans need OCR.</p>
+      <p>
+        Read embedded text before edits, or use OCR on printed scans and images.
+      </p>
       <div className="duo">
         <button disabled={busy} onClick={() => read([page])}>
           Read page
@@ -175,13 +178,15 @@ function Extract({ pages, page }: { pages: Sheet[]; page: Sheet }) {
           Read all pages
         </button>
       </div>
+      <OCR {...{ pages, page, show, tell, busy, setBusy }} />
       {output && (
         <>
           <textarea
             aria-label="Extracted text"
             rows={7}
             value={output}
-            readOnly
+            disabled={busy}
+            onChange={(e) => show(e.target.value)}
           />
           <div className="duo">
             <button

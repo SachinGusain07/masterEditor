@@ -1,4 +1,5 @@
 "use client";
+import Cloud from "./cloud";
 import { useEffect, useRef, useState } from "react";
 import {
   FilePlus2,
@@ -249,6 +250,27 @@ export default function Pdf({
             }}
           />
         </label>
+        <Cloud
+          pdf
+          open={(file) =>
+            run("Opening", async () => append(await readSheets([file], blank)))
+          }
+        />
+        {mode === "sign" && (
+          <div className="certificateLink">
+            <a
+              href="/certificate.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Sign with a P12 or PFX certificate ↗
+            </a>
+            <small>
+              Open the final PDF in a separate signing tab. Download any edits
+              first.
+            </small>
+          </div>
+        )}
         {page ? (
           <>
             <div className="filebar">
