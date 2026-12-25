@@ -34,11 +34,13 @@ export default function Home() {
       <section className="hero">
         <div className="art" aria-hidden="true" />
         <h1>
-          Everyday tools.
+          Free online tools
           <br />
-          <span>Extraordinary simplicity.</span>
+          <span>for photos and PDFs.</span>
         </h1>
-        <p>Compress images, remove backgrounds and edit PDFs for free.</p>
+        <p>
+          Compress photos, remove backgrounds and edit PDFs in your browser.
+        </p>
         <Finder />
         <div className="trust">
           <span>
@@ -99,7 +101,7 @@ export default function Home() {
                   .filter((t) => t.category === c)
                   .map((t) => (
                     <a href={t.url} key={t.id}>
-                      {t.name}
+                      {t.action}
                     </a>
                   ))}
               </div>

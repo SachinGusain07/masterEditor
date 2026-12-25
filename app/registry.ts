@@ -54,6 +54,25 @@ const pageTitles: Record<string, string> = {
   "pdf-to-image": "PDF to Image Converter – Save JPG or PNG",
   merge: "Merge & Split PDF – Combine Files or Extract Pages",
 };
+// Short directory labels are also exact-match shortcuts in the tool finder.
+const actions: Record<string, string> = {
+  "master-editor": "Photo editor",
+  compressor: "Compress image",
+  resize: "Resize photo",
+  "signature-resizer": "Resize signature",
+  "passport-photo": "Passport photo",
+  "jpg-to-png": "JPG to PNG",
+  "remove-background": "Remove BG",
+  crop: "Crop photo",
+  adjust: "Adjust colors",
+  watermark: "Add watermark",
+  convert: "Convert image",
+  editor: "Edit PDF",
+  create: "Make PDF",
+  "image-to-pdf": "JPG to PDF",
+  "pdf-to-image": "PDF to JPG",
+  merge: "Merge or split PDF",
+};
 function tool(
   id: string,
   name: string,
@@ -70,6 +89,7 @@ function tool(
   return {
     id,
     name,
+    action: kb ? "Compress to " + kb + " KB" : (actions[id] ?? name),
     desc,
     icon,
     color,
@@ -104,7 +124,7 @@ export const tools = [
   tool(
     "compressor",
     "Image Compressor",
-    "Compress JPG, PNG or WebP images to a smaller file size in KB.",
+    "Reduce photo size in KB for JPG, PNG and WebP files.",
     "Shrink",
     "blue",
     "Choose a smaller quality setting for web photos. For a strict upload limit, also set a maximum size.",
@@ -112,7 +132,7 @@ export const tools = [
   tool(
     "resize",
     "Image Resizer",
-    "Resize images to precise pixel dimensions.",
+    "Change image size by setting the width and height in pixels.",
     "Scaling",
     "purple",
     "Keep the ratio locked when making a thumbnail. Unlock it to crop to a different shape.",
@@ -166,7 +186,7 @@ export const tools = [
   tool(
     "remove-background",
     "Background Remover",
-    "Cut people out of portraits or remove a solid background.",
+    "Remove the background from a photo and save a transparent PNG.",
     "ScanLine",
     "purple",
     "Use Portrait for people or select the backdrop color for product photos. Save a transparent PNG to reuse the cutout.",
@@ -232,7 +252,7 @@ export const tools = [
   tool(
     "create",
     "Create PDF",
-    "Build a new document with custom text and images.",
+    "Make a PDF from scratch with text and pictures.",
     "FilePlus2",
     "blue",
     "Start with a blank page, place a heading and add more pages for longer documents.",
@@ -243,7 +263,7 @@ export const tools = [
   tool(
     "image-to-pdf",
     "Image to PDF",
-    "Combine JPG, PNG and WebP photos in a PDF.",
+    "Turn one photo or several pictures into a PDF.",
     "FileImage",
     "orange",
     "Select multiple images in reading order. Move pages to arrange scans before downloading.",
@@ -265,7 +285,7 @@ export const tools = [
   tool(
     "merge",
     "Merge & Split PDF",
-    "Combine PDFs, extract pages and organize documents.",
+    "Join PDF files, split pages or change their order.",
     "Files",
     "purple",
     "Append documents, move or delete pages and export the whole file or a single page.",
@@ -278,42 +298,110 @@ export type Tool = (typeof tools)[number];
 export const featured = [0, 10, 15, 17, 1, 2, 3, 18].map((i) => tools[i]);
 export const base =
   process.env.NEXT_PUBLIC_SITE_URL || "https://mastereditor.in";
+
+const shortcuts: Record<string, string[]> = {
+  "master-editor": [
+    "editor",
+    "edit photo",
+    "edit image",
+    "image editor",
+    "photo editing",
+  ],
+  compressor: [
+    "compress",
+    "compressor",
+    "photo compressor",
+    "compress photo",
+    "shrink image",
+    "reduce image size",
+    "reduce photo size",
+    "reduce KB",
+    "image size reducer",
+    "JPG compressor",
+    "compress JPG",
+    "compress PNG",
+    "make image smaller",
+  ],
+  resize: ["resize", "resize image", "photo resizer", "change photo size"],
+  "remove-background": [
+    "bg",
+    "bg remover",
+    "remove bg",
+    "remove background",
+    "image bg remover",
+    "background eraser",
+    "erase background",
+    "cutout",
+    "transparent PNG",
+    "remove photo background",
+    "transparent background",
+  ],
+  crop: ["crop", "crop image", "rotate photo", "flip image"],
+  "passport-photo": ["passport size photo", "ID photo"],
+  "signature-resizer": ["signature", "signature resize", "sign resize"],
+  convert: [
+    "converter",
+    "image converter",
+    "PNG to JPG",
+    "WebP to JPG",
+    "JPG to WebP",
+  ],
+  "image-to-pdf": [
+    "photo to PDF",
+    "PNG to PDF",
+    "picture to PDF",
+    "convert JPG to PDF",
+  ],
+  "pdf-to-image": ["PDF to PNG", "PDF to photo", "PDF to JPEG"],
+  editor: ["PDF", "PDF edit", "edit PDF text"],
+  create: ["PDF maker", "new PDF"],
+  merge: [
+    "merge PDF",
+    "split PDF",
+    "join PDF",
+    "combine PDF",
+    "extract PDF",
+    "PDF merger",
+  ],
+};
+const normalize = (text: string) =>
+  text.toLowerCase().replace(/[^a-z0-9]/g, "");
+const studio = {
+  ...tool(
+    "master-editor",
+    "Master Editor",
+    "All-in-one image editor, photo and PDF studio",
+    "SlidersHorizontal",
+    "blue",
+    "",
+  ),
+  url: "/master-editor",
+};
+const searchIndex = [studio, ...tools].map((t) => {
+  const keys = [
+    t.name,
+    t.action,
+    ...(shortcuts[t.id] ?? []),
+    ...(t.kb
+      ? [
+          t.kb + " KB",
+          "compress photo to " + t.kb + " KB",
+          "compress image to " + t.kb + " KB",
+        ]
+      : []),
+  ];
+  return {
+    t,
+    keys: keys.map(normalize),
+    text: normalize([...keys, t.category, t.desc].join(" ")),
+  };
+});
 export function match(query: string) {
-  const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-  return [
-    tool(
-      "master-editor",
-      "Master Editor",
-      "All-in-one image editor, photo and PDF studio",
-      "SlidersHorizontal",
-      "blue",
-      "",
-    ),
-    ...tools,
-  ]
-    .map((t) =>
-      t.id === "master-editor" ? { ...t, url: "/master-editor" } : t,
-    )
-    .filter((t) =>
-      query
-        .trim()
-        .split(/\s+/)
-        .every((word) =>
-          clean(
-            t.name +
-              (t.id === "compressor"
-                ? " photo compressor reduce image file size"
-                : "") +
-              " " +
-              t.category +
-              " " +
-              t.desc +
-              (t.id === "remove-background"
-                ? " bgremover image bg remover erase restore cutout transparent png"
-                : "") +
-              " " +
-              (t.kb ? "photo compress image" : ""),
-          ).includes(clean(word)),
-        ),
-    );
+  const q = normalize(query);
+  if (!q) return searchIndex.map(({ t }) => t);
+  const words = query.trim().split(/\s+/).map(normalize);
+  return searchIndex
+    .filter(({ text }) => words.every((word) => text.includes(word)))
+    .sort((a, b) => Number(b.keys.includes(q)) - Number(a.keys.includes(q)))
+    .map(({ t }) => t);
 }

@@ -31,7 +31,7 @@ export default function Workspace() {
       <Studio />
       <Ad placement="master" />
       <section className="wrap group">
-        <h2>Edit photos and PDFs in one workspace</h2>
+        <h2>Photo editor and PDF tools in one workspace</h2>
         <p>
           Use the image compressor for a single file size limit. Choose this
           workspace when several edits need to stay together. For example, crop

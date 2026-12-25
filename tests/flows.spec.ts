@@ -85,6 +85,8 @@ test("desktop directory", async ({ page }) => {
   await page.screenshot({ path: "test-results/home.png" });
 });
 test("published routes, sitemap, robots and metadata", async ({ request }) => {
+  const home = await (await request.get("/")).text();
+  for (const tool of tools) expect(home).toContain(">" + tool.action + "<");
   const map = await (await request.get("/sitemap.xml")).text();
   expect((await request.get("/robots.txt")).ok()).toBeTruthy();
   const titles = new Set<string>(),

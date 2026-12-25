@@ -28,7 +28,7 @@ export function Finder({ modal = false }: { modal?: boolean }) {
         <Search />
         <input
           aria-label="Search tools"
-          placeholder="Search tools, e.g. compress to 20 KB"
+          placeholder="Try “remove BG” or “compress photo”"
           value={q}
           onFocus={() => {
             track("search");

@@ -44,3 +44,22 @@ test("find tools by common search phrases", () => {
   expect(match("image bg remover")[0].url).toBe("/bgremover");
   expect(match("photo compressor")[0].url).toBe("/image/compressor");
 });
+
+test.each([
+  ["bg", "/bgremover"],
+  ["remove bg", "/bgremover"],
+  ["bgremover", "/bgremover"],
+  ["compress", "/image/compressor"],
+  ["compress photo", "/image/compressor"],
+  ["resize", "/image/resize"],
+  ["20kb", "/image/compress-to-20kb"],
+  ["photo editor", "/master-editor"],
+  ["edit pdf", "/pdf/editor"],
+  ["PDF to JPG", "/pdf/pdf-to-image"],
+  ["jpg to pdf", "/pdf/image-to-pdf"],
+  ["make pdf", "/pdf/create"],
+  ["merge pdf", "/pdf/merge"],
+  ["split pdf", "/pdf/merge"],
+])("routes %s to its matching tool first", (q, url) =>
+  expect(match(q)[0].url).toBe(url),
+);

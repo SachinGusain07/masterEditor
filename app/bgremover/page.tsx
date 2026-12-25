@@ -59,7 +59,7 @@ export default function Remover() {
         <Photo mode="remove-background" />
       </section>
       <Ad />
-      <h2>How to remove a background</h2>
+      <h2>How to remove a background from a photo</h2>
       <ol className="list-decimal pl-6">
         <li>
           Upload a JPG, PNG or WebP. Choose Auto remove for people or Color for
