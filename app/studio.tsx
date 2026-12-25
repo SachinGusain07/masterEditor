@@ -48,7 +48,7 @@ export default function Studio({
   const current = tools.find((t) => t.id === mode)!,
     pdf = current.category === "pdf";
   return (
-    <section className="studio">
+    <section className="studio" google-side-rail-overlap="false">
       <aside className="rail box">
         {["Image tools", "PDF tools"].map((title, i) => (
           <div key={title}>

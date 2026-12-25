@@ -1,3 +1,4 @@
+import { Ad } from "../services";
 import { notFound } from "next/navigation";
 import { info } from "../info";
 import { categories, tools } from "../registry";
@@ -51,6 +52,7 @@ export default async function Page(p: Props) {
         )}
       </p>
       <Cards items={tools.filter((t) => t.category === c)} />
+      {Object.hasOwn(categories, c) && <Ad placement="category" />}
       {c === "image" && (
         <section className="howto">
           <h2>Should I compress or resize my image?</h2>

@@ -157,7 +157,7 @@ export default function Editor({ tool: t }: { tool: Tool }) {
   }
   return (
     <MotionConfig reducedMotion="user">
-      <div className="panel editor">
+      <div className="panel editor" google-side-rail-overlap="false">
         {!source ? (
           <motion.label
             animate={{ scale: drag ? 0.985 : 1 }}

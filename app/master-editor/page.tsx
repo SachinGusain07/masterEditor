@@ -54,6 +54,7 @@ export default function Workspace() {
             ))}
         </div>
       </section>
+      <Ad placement="article" />
     </>
   );
 }

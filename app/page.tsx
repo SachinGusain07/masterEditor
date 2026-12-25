@@ -106,6 +106,7 @@ export default function Home() {
             </div>
           ))}
         </section>
+        <Ad placement="guides" />
         <section id="guides">
           <h2>Quick guides</h2>
           <details>

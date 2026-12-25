@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 const google =
-  process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_AD_CLIENT;
+  process.env.NEXT_PUBLIC_GA_ID ||
+  process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true";
 const config: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   async redirects() {
@@ -34,7 +35,7 @@ const config: NextConfig = {
               "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' " +
               (process.env.NODE_ENV === "development" ? "'unsafe-eval' " : "") +
               (google
-                ? "https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net"
+                ? "https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.googleadservices.com https://www.google.com https://www.gstatic.com"
                 : ""),
           },
         ],

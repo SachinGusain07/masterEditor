@@ -55,7 +55,7 @@ export default function Remover() {
         Use this free BG remover to cut out portraits automatically or erase a
         background by hand. Download a transparent PNG.
       </p>
-      <section className="studio cutstudio">
+      <section className="studio cutstudio" google-side-rail-overlap="false">
         <Photo mode="remove-background" />
       </section>
       <Ad />

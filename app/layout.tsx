@@ -1,3 +1,4 @@
+import { adsEnabled, adsenseSrc, publisher } from "./adsense";
 import { GeistSans } from "geist/font/sans";
 import { Analytics } from "./services";
 import Nav, { Brand } from "./nav";
@@ -7,6 +8,7 @@ import "./studio.css";
 import "./master.css";
 export const metadata = {
   metadataBase: new URL(base),
+  other: { "google-adsense-account": publisher },
   verification: {
     google: Array.from(
       new Set([
@@ -28,6 +30,13 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={GeistSans.variable}>
+      <head>
+        {adsEnabled &&
+          process.env.VERCEL_ENV !== "preview" &&
+          process.env.NOINDEX !== "1" && (
+            <script async src={adsenseSrc} crossOrigin="anonymous" />
+          )}
+      </head>
       <body>
         <script
           dangerouslySetInnerHTML={{

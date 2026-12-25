@@ -187,6 +187,7 @@ export default async function Page(p: Props) {
           )}
         </p>
       </details>
+      <Ad placement="article" />
       <h2>Related tools</h2>
       <Cards
         items={tools
