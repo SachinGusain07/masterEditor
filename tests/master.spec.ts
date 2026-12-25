@@ -143,3 +143,67 @@ test("clean upload screen, clear image and site icons", async ({
   ])
     expect((await request.get(path)).ok(), path).toBeTruthy();
 });
+test("replace a removed background with a photo and preserve the subject", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/bgremover");
+  async function picture(background: boolean) {
+    const data = await page.evaluate((bg) => {
+      const c = document.createElement("canvas");
+      c.width = bg ? 400 : 200;
+      c.height = 200;
+      const ctx = c.getContext("2d")!;
+      ctx.fillStyle = bg ? "#0000ff" : "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = bg ? "#00ff00" : "#ff0000";
+      if (bg) ctx.fillRect(200, 0, 200, 200);
+      else ctx.fillRect(75, 75, 50, 50);
+      return c.toDataURL().split(",")[1];
+    }, background);
+    return {
+      name: background ? "scene.png" : "subject.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(data, "base64"),
+    };
+  }
+  await page.getByLabel("Open image").setInputFiles(await picture(false));
+  await page
+    .getByRole("combobox", { name: "Remove background" })
+    .selectOption("Color");
+  await expect.poll(() => alpha(page, 0.1, 0.1)).toBe(0);
+  await page
+    .getByLabel("Choose background photo")
+    .setInputFiles(await picture(true));
+  async function pixels() {
+    return page.locator(".export a").evaluate(async (a: HTMLAnchorElement) => {
+      const img = await createImageBitmap(await (await fetch(a.href)).blob());
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 200;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      img.close();
+      return [20, 100, 180].map((x) => [
+        ...ctx.getImageData(x, 100, 1, 1).data,
+      ]);
+    });
+  }
+  const red = [255, 0, 0, 255],
+    blue = [0, 0, 255, 255],
+    green = [0, 255, 0, 255];
+  await expect.poll(pixels).toEqual([blue, red, green]);
+  await page.getByLabel("Background zoom").fill("150");
+  await page.getByLabel("Horizontal position").fill("100");
+  await expect.poll(pixels).toEqual([green, red, green]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  await page.getByRole("button", { name: "Remove photo", exact: true }).click();
+  await expect.poll(() => alpha(page, 0.1, 0.1)).toBe(0);
+  await page.getByLabel("Undo").click();
+  await expect.poll(pixels).toEqual([green, red, green]);
+  await page.getByText("White", { exact: true }).click();
+  await expect
+    .poll(pixels)
+    .toEqual([[255, 255, 255, 255], red, [255, 255, 255, 255]]);
+});

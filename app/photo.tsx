@@ -1,4 +1,5 @@
 "use client";
+import Backdrop from "./backdrop";
 import Cloud from "./cloud";
 import { prepareLink } from "./download";
 import { useEffect, useState, useRef } from "react";
@@ -32,6 +33,7 @@ import { emptyArt } from "./artwork";
 import Decorate from "./decorate";
 const defaults = {
   art: emptyArt,
+  backdrop: undefined as Options["backdrop"],
   strokes: [] as Stroke[],
   format: "jpeg" as Options["format"],
   quality: 78,
@@ -856,11 +858,29 @@ export default function Photo({
                 {range("tolerance", "Tolerance", 0, 255, "")}
               </>
             )}
+            <Backdrop
+              key={source.url}
+              value={s.backdrop}
+              needsCut={s.remove === "None" && !s.strokes.length}
+              change={(backdrop) => {
+                slide(0);
+                selectBrush(null);
+                edit({
+                  backdrop,
+                  fill: false,
+                  format: backdrop ? s.format : "png",
+                });
+              }}
+            />
             <label>
               <input
                 type="checkbox"
                 checked={s.fill}
-                onChange={(e) => edit({ fill: e.target.checked })}
+                onChange={(e) => {
+                  selectBrush(null);
+                  slide(0);
+                  edit({ backdrop: undefined, fill: e.target.checked });
+                }}
               />{" "}
               Replace with solid color
             </label>
@@ -875,7 +895,13 @@ export default function Photo({
                   key={name}
                   onClick={() => {
                     slide(0);
-                    edit({ fill: !!bg, bg: bg || s.bg, format: "png" });
+                    selectBrush(null);
+                    edit({
+                      backdrop: undefined,
+                      fill: !!bg,
+                      bg: bg || s.bg,
+                      format: "png",
+                    });
                   }}
                 >
                   {name}

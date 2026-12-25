@@ -4,7 +4,7 @@ import { base, tools } from "../registry";
 import { Cards } from "../cards";
 const title = tools.find((t) => t.id === "remove-background")!.title;
 const description =
-  "Use the free image BG remover to cut out portraits, erase backgrounds by hand and download a transparent PNG. No sign-up or server upload.";
+  "Use the free image BG remover to cut out portraits, erase backgrounds by hand or replace the background with your own photo. Download a transparent PNG.";
 export const metadata = {
   title,
   description,
@@ -53,7 +53,8 @@ export default function Remover() {
       <h1>Background Remover</h1>
       <p>
         Use this free BG remover to cut out portraits automatically or erase a
-        background by hand. Download a transparent PNG.
+        background by hand. Add your own background photo or download a
+        transparent PNG.
       </p>
       <section className="studio cutstudio" google-side-rail-overlap="false">
         <Photo mode="remove-background" />
@@ -71,8 +72,10 @@ export default function Remover() {
           size for details.
         </li>
         <li>
-          Choose PNG and leave the solid background off for transparency. Check
-          the result before downloading.
+          Choose Add background photo to place a second image behind your
+          subject. Zoom and reposition it to frame the scene. For a cutout
+          without a background, choose Transparent. Preview the result and
+          download your image.
         </li>
       </ol>
       <details>
