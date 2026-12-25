@@ -1,0 +1,5 @@
+# Master Editor
+Next App Router generates public pages from a typed registry. Keep unpublished tools out of it. Client islands own navigation, search and the editor. Shared Canvas processing uses a disposable worker with a main thread fallback. No server file endpoints or persistent file storage. JPEG/WebP use measured quality search, PNG uses resizing. KB means 1000 bytes and KiB means 1024. Fixed exam dimensions take precedence over automatic shrinking. Browser codecs vary and decoding compressed images can stress mobile memory. Bound dimensions and file sizes, release previews and cancel stale work. No official exam defaults without dated primary sources. Keep content in English until reviewed translations exist.
+
+The /master-editor studio keeps the photo and lazy-loaded document workspaces in memory. Photo transformations feed the existing worker for final encoding. MediaPipe selfie segmentation and the PDF.js worker load from locally copied assets. PDF editing uses detection, raster composition and new text layers. PDF generation and ZIP encoding are dynamically imported. No user file is sent to a model API.
+

@@ -1,0 +1,127 @@
+"use client";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import { tools } from "./registry";
+import {
+  Zap,
+  Scaling,
+  Crop,
+  ScanLine,
+  SlidersHorizontal,
+  Stamp,
+  FilePenLine,
+  FilePlus2,
+  Images,
+  FileImage,
+  Files,
+  ShieldCheck,
+  ArrowUpRight,
+  RefreshCw,
+} from "lucide-react";
+import Photo from "./photo";
+const Pdf = dynamic(() => import("./pdf"), {
+  ssr: false,
+  loading: () => <p>Opening PDF editor…</p>,
+});
+const menu = [
+  ["compressor", "Compress", Zap],
+  ["resize", "Resize", Scaling],
+  ["crop", "Crop & rotate", Crop],
+  ["remove-background", "Remove BG", ScanLine],
+  ["adjust", "Adjust colors", SlidersHorizontal],
+  ["watermark", "Watermark", Stamp],
+  ["convert", "Convert", RefreshCw],
+  ["editor", "Edit PDF", FilePenLine],
+  ["create", "Create PDF", FilePlus2],
+  ["image-to-pdf", "Image to PDF", Images],
+  ["pdf-to-image", "PDF to image", FileImage],
+  ["merge", "Merge & split", Files],
+] as const;
+export default function Studio({
+  initial = "compressor",
+}: {
+  initial?: string;
+}) {
+  const [mode, choose] = useState(initial),
+    [seen, visit] = useState([initial]);
+  const [transfer, send] = useState<File>();
+  const current = tools.find((t) => t.id === mode)!,
+    pdf = current.category === "pdf";
+  return (
+    <section className="studio">
+      <aside className="rail box">
+        {["Image tools", "PDF tools"].map((title, i) => (
+          <div key={title}>
+            <h3>{title}</h3>
+            {menu
+              .slice(i ? 7 : 0, i ? undefined : 7)
+              .map(([id, name, Icon]) => (
+                <button
+                  key={id}
+                  aria-pressed={id === mode}
+                  onClick={() => {
+                    choose(id);
+                    if (!seen.includes(id)) visit([...seen, id]);
+                  }}
+                >
+                  <Icon />
+                  {name}
+                </button>
+              ))}
+          </div>
+        ))}
+        <small>
+          <ShieldCheck />
+          Files stay on device
+        </small>
+      </aside>
+      <div className="desk">
+        <div className="deskhead">
+          {initial === "compressor" ? (
+            <h1>
+              Master Editor <span> / {current.name}</span>
+            </h1>
+          ) : (
+            <strong>{current.name}</strong>
+          )}
+          <a
+            href={
+              initial === mode && initial !== "compressor"
+                ? "/master-editor"
+                : current.url
+            }
+          >
+            {initial === mode && initial !== "compressor"
+              ? "Master Editor"
+              : "Standalone tool"}{" "}
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+        {seen.some((id) => menu.slice(0, 7).some((m) => m[0] === id)) && (
+          <div hidden={pdf}>
+            <Photo
+              send={(file) => {
+                send(file);
+                choose("image-to-pdf");
+                visit((old) =>
+                  old.includes("image-to-pdf") ? old : [...old, "image-to-pdf"],
+                );
+              }}
+              mode={pdf ? "" : mode}
+              key="photo"
+            />
+          </div>
+        )}
+        {seen.some((id) => menu.slice(7).some((m) => m[0] === id)) && (
+          <div hidden={!pdf}>
+            <Pdf
+              transfer={transfer}
+              clear={() => send(undefined)}
+              mode={pdf ? mode : ""}
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,15 @@
+# First release
+- [x] Project foundation, responsive directory, theme and keyboard search
+- [x] Shared browser editor, worker, file validation and downloads
+- [x] General compression and 10, 20, 50, 100 and 200 KB ceilings
+- [x] Image resize, signature resize, passport photo crop and JPG to PNG
+- [x] Registry routes, metadata, sitemap, robots and explanatory content
+- [x] Integration gates and deployment documentation
+- [x] Local production build and Edge tests including all ten downloads
+- [ ] Cross-browser, device, accessibility and performance audits
+- [ ] Configure domain, owner contact and reviewed policies before launch
+- [ ] Configure consent manager and verify optional integrations before monetizing
+- [ ] Later tools and sourced exam presets according to ROADMAP.md
+- [x] Shared studio, image adjustments, batch ZIP and transfer into PDF
+- [x] PDF creation, line replacement, page assembly, extraction and image exports
+- [ ] Validate portrait quality on representative user photos and lower-end devices
