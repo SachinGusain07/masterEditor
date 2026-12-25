@@ -3,9 +3,10 @@ import { PDFDocument } from "pdf-lib";
 import { readFile } from "node:fs/promises";
 import { unzipSync } from "fflate";
 async function download(page: Page, name: string) {
+  await page.getByText(name, { exact: true }).click();
   const [file] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByText(name, { exact: true }).click(),
+    page.getByRole("link", { name: "Save file" }).click(),
   ]);
   return readFile(await file.path());
 }
@@ -134,4 +135,30 @@ test("portrait mask keeps face and clears background", async ({ page }) => {
   expect(alpha[0]).toBeLessThan(30);
   expect(alpha[1]).toBeGreaterThan(225);
   await page.locator(".compare").screenshot({ path: "test-results/mask.png" });
+});
+
+test("mobile export can be dismissed and reopened without visiting a promotion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/image/adjust");
+  await page.getByLabel("Open image").setInputFiles("tests/fixtures/lake.png");
+  const downloads: string[] = [];
+  page.on("download", (d) => downloads.push(d.suggestedFilename()));
+  const open = page.getByText("Download image", { exact: true });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "Your file is ready" });
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "Save file" }),
+  ).toBeInViewport();
+  await expect(dialog.locator(".adsbygoogle")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  expect(downloads).toHaveLength(0);
+  await open.click();
+  const pending = page.waitForEvent("download");
+  await dialog.getByRole("link", { name: "Save file" }).click();
+  expect((await pending).suggestedFilename()).toBe("mastereditor.png");
+  await expect(dialog).toBeHidden();
 });

@@ -1,4 +1,5 @@
 "use client";
+import { prepareLink } from "./download";
 import { useState, useRef, useEffect } from "react";
 import { track } from "./services";
 import { motion, MotionConfig } from "motion/react";
@@ -246,7 +247,10 @@ export default function Editor({ tool: t }: { tool: Tool }) {
                     <img className="output" src={result.url} alt="Result" />
                   )}
                   <a
-                    onClick={() => track("download_click", t.id)}
+                    onClick={(e) => {
+                      track("download_click", t.id);
+                      prepareLink(e);
+                    }}
                     className="btn"
                     download={
                       "mastereditor." + (o.format === "jpeg" ? "jpg" : o.format)

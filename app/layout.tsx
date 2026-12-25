@@ -1,3 +1,4 @@
+import DownloadDialog from "./download-dialog";
 import { adsEnabled, adsenseSrc, publisher } from "./adsense";
 import { GeistSans } from "geist/font/sans";
 import { Analytics } from "./services";
@@ -46,6 +47,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         />
         <Nav />
         <Analytics />
+        <DownloadDialog />
         <main>{children}</main>
         <footer>
           <div className="wrap">

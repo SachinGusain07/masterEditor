@@ -43,6 +43,7 @@ for (const tool of tools.filter((t) => !t.studio))
     await expect(page.locator(".editor [role=alert]")).toHaveCount(0);
     const pending = page.waitForEvent("download");
     await page.getByText("Download image").click();
+    await page.getByRole("link", { name: "Save file" }).click();
     const data = await readFile(await (await pending).path());
     if (tool.kb) expect(data.length).toBeLessThanOrEqual(tool.kb * 1000);
     const [w, h] = await page.evaluate(async (str) => {

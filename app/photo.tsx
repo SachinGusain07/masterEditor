@@ -1,4 +1,5 @@
 "use client";
+import { prepareLink } from "./download";
 import { useEffect, useState, useRef } from "react";
 import {
   X,
@@ -857,7 +858,10 @@ export default function Photo({
               className="btn"
               download={out.file.name}
               href={out.url}
-              onClick={() => track("download_click", mode)}
+              onClick={(e) => {
+                track("download_click", mode);
+                prepareLink(e);
+              }}
             >
               <Download />
               Download image

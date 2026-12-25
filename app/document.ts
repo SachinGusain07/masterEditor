@@ -1,3 +1,4 @@
+import { offerDownload } from "./download";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { checkHeader, validPixels } from "./engine";
 export type Item = {
@@ -213,9 +214,5 @@ export async function build(sheets: Sheet[]) {
   });
 }
 export function save(blob: Blob, name: string) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  offerDownload({ url: URL.createObjectURL(blob), name, owned: true });
 }
