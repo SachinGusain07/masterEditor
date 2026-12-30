@@ -1,4 +1,4 @@
-import { ToolGuide } from "../../guides";
+import { IntentGuide, ToolGuide } from "../../guides";
 import Studio from "../../studio";
 import { notFound } from "next/navigation";
 import { tools, base, categories } from "../../registry";
@@ -78,7 +78,12 @@ export default async function Page(p: Props) {
             {
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: t.name,
+              name:
+                t.id === "editor"
+                  ? "Free PDF Editor"
+                  : t.id === "photo-editor"
+                    ? "Free Image Editor"
+                    : t.name,
               url: base + t.url,
               applicationCategory:
                 t.category === "pdf"
@@ -109,7 +114,13 @@ export default async function Page(p: Props) {
           </a>
         ))}
       </div>
-      <h1>{t.name}</h1>
+      <h1>
+        {t.id === "editor"
+          ? "Free PDF Editor"
+          : t.id === "photo-editor"
+            ? "Free Image Editor"
+            : t.name}
+      </h1>
       <p>
         {t.desc}{" "}
         {exam
@@ -160,6 +171,7 @@ export default async function Page(p: Props) {
         </li>
       </ol>
       <ToolGuide tool={t} />
+      <IntentGuide toolId={t.id} />
       <h2>Frequently asked questions</h2>
       {t.studio ? (
         <details>

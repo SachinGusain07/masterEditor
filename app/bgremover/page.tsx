@@ -4,7 +4,7 @@ import { base, tools } from "../registry";
 import { Cards } from "../cards";
 const title = tools.find((t) => t.id === "remove-background")!.title;
 const description =
-  "Use the free image BG remover to cut out portraits, erase backgrounds by hand or replace the background with your own photo. Download a transparent PNG.";
+  "Remove a portrait or product photo background in your browser. Refine edges by hand, add a new background, or export a transparent PNG. No account or file upload is required.";
 export const metadata = {
   title,
   description,
@@ -21,7 +21,7 @@ export default function Remover() {
             {
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: "Background Remover",
+              name: "Free Background Remover",
               url: base + "/bgremover",
               description,
               operatingSystem: "Any",
@@ -50,11 +50,12 @@ export default function Remover() {
         <a href="/image">Image Tools</a>
         <a href="/bgremover">Background Remover</a>
       </div>
-      <h1>Background Remover</h1>
+      <h1>Free Background Remover</h1>
       <p>
-        Use this free BG remover to cut out portraits automatically or erase a
-        background by hand. Add your own background photo or download a
-        transparent PNG.
+        Remove the background from a portrait or product photo in your browser.
+        Use automatic portrait removal, erase a plain-color background, or
+        refine the cutout by hand. Add a replacement image or export a
+        transparent PNG; your selected image stays on your device.
       </p>
       <section className="studio cutstudio" google-side-rail-overlap="false">
         <Photo mode="remove-background" />
@@ -107,9 +108,10 @@ export default function Remover() {
         <h3>Product photos and logos</h3>
         <p>
           For a product photographed against a plain wall, choose Color and
-          match the wall color. Start with low tolerance. If a white label
-          disappears along with the wall, paint the label back with Restore. For
-          a patterned backdrop, start with Erase instead.
+          match the wall color. Start with low tolerance. If a white label or
+          another matching area disappears with the wall, paint it back with
+          Restore. A patterned backdrop usually needs more careful manual
+          cleanup than a single-color background.
         </p>
         <h3>Why does my transparent image have a white background?</h3>
         <p>
@@ -118,6 +120,17 @@ export default function Remover() {
           If you need a smaller file, use the{" "}
           <a href="/image/compressor">image compressor</a> and keep PNG or WebP
           selected to preserve transparency.
+        </p>
+      </section>
+      <section className="howto">
+        <h2>What to do after removing a photo background</h2>
+        <p>
+          Keep transparency by downloading PNG. If the cutout is for a profile
+          or product card, crop it to the frame you need with the{" "}
+          <a href="/image/crop">image cropper</a>. Add a caption or frame in
+          the <a href="/image/photo-editor">photo editor</a>, or reduce the
+          export size with the <a href="/image/compressor">image compressor</a>.
+          Check the destination’s file type and pixel limits before uploading.
         </p>
       </section>
       <h2>Related tools</h2>

@@ -8,11 +8,16 @@ import { Cards } from "./cards";
 import { tools, featured, categories, base } from "./registry";
 import Reveal from "./reveal";
 export const metadata = {
-  title:
-    "Master Editor | Free Image Compressor, Background Remover & PDF Editor",
+  title: "Free PDF Editor, Image Editor & Background Remover | Master Editor",
   description:
-    "Edit PDF text, convert images to PDF, remove backgrounds and compress photos to a KB limit. Free local tools with no sign-up.",
+    "Use a free PDF editor and image editor in your browser. Edit PDF text, remove photo backgrounds, compress and resize images. No sign-up or file uploads.",
   alternates: { canonical: "/" },
+  openGraph: {
+    title: "Free PDF Editor, Image Editor & Background Remover | Master Editor",
+    description:
+      "Edit PDF text and photos, remove image backgrounds, and compress pictures in your browser. No sign-up required.",
+    url: "/",
+  },
 };
 export default function Home() {
   return (
@@ -34,12 +39,13 @@ export default function Home() {
       <section className="hero">
         <div className="art" aria-hidden="true" />
         <h1>
-          Free online tools
+          Free PDF editor and image editor
           <br />
-          <span>for photos and PDFs.</span>
+          <span>with a background remover.</span>
         </h1>
         <p>
-          Compress photos, remove backgrounds and edit PDFs in your browser.
+          Edit photos and PDF text, remove image backgrounds, and compress
+          pictures in your browser. Your files stay on your device.
         </p>
         <Finder />
         <div className="trust">
@@ -62,12 +68,19 @@ export default function Home() {
           <div className="line">
             <h2>
               <Flame color="#ff753a" fill="#ffede1" />
-              Popular Tools
+              Choose an editor
             </h2>
             <a href="#tools">
               View all tools <ArrowRight size={17} />
             </a>
           </div>
+          <p>
+            Use the <a href="/pdf/editor">free PDF editor</a> to correct text
+            or add images, the <a href="/image/photo-editor">free image editor</a>
+            to add captions and filters, or the{" "}
+            <a href="/bgremover">free background remover</a> to make a
+            transparent cutout.
+          </p>
           <Cards items={featured} />
         </section>
         <a className="masterCall" href="/master-editor">

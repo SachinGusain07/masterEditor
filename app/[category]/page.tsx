@@ -36,6 +36,7 @@ export async function generateMetadata(p: Props) {
             : title) + " | Master Editor",
     description,
     alternates: { canonical: "/" + c },
+    openGraph: { title, description, url: "/" + c },
   };
 }
 export default async function Page(p: Props) {
@@ -51,10 +52,47 @@ export default async function Page(p: Props) {
           description
         )}
       </p>
+      {c === "about" && (
+        <section className="howto">
+          <h2>Tools for everyday photo and document tasks</h2>
+          <p>
+            Master Editor brings browser-based photo tools and PDF tools into
+            one place. Use the <a href="/pdf/editor">free PDF editor</a> to
+            change text or add content, the{" "}
+            <a href="/image/photo-editor">free image editor</a> for captions
+            and filters, or the{" "}
+            <a href="/bgremover">background remover</a> for a transparent
+            cutout.
+          </p>
+          <h2>How file processing works</h2>
+          <p>
+            The editors process selected files in your browser and provide a
+            download for you to review. Keep the original file until you have
+            checked the exported copy. PDF pages that you edit are rendered as
+            a page image behind new selectable text; the PDF editor is not a
+            secure redaction tool. See the{" "}
+            <a href="/privacy">privacy and cookies page</a> for details about
+            browser storage, cloud imports and optional services.
+          </p>
+        </section>
+      )}
       <Cards items={tools.filter((t) => t.category === c)} />
       {Object.hasOwn(categories, c) && <Ad placement="category" />}
       {c === "image" && (
         <section className="howto">
+          <h2>Free image editor and photo tools</h2>
+          <p>
+            Add captions, stickers or filters in the{" "}
+            <a href="/image/photo-editor">free image editor</a>. For a cutout,
+            remove the background first, then crop or compress the exported
+            image to match the destination’s requirements.
+          </p>
+          <p>
+            Start with the <a href="/bgremover">background remover</a> for a
+            transparent PNG, the <a href="/image/crop">image cropper</a> for
+            framing, or the <a href="/image/compressor">image compressor</a>
+            when a site limits file size.
+          </p>
           <h2>Should I compress or resize my image?</h2>
           <p>
             If a form asks for a width and height in pixels, use the{" "}
@@ -78,6 +116,14 @@ export default async function Page(p: Props) {
       )}
       {c === "pdf" && (
         <section className="howto">
+          <h2>Free PDF editor and document tools</h2>
+          <p>
+            Use the <a href="/pdf/editor">free PDF editor</a> for text
+            corrections, images and signatures. Use{" "}
+            <a href="/pdf/merge">Merge &amp; Split PDF</a> to arrange existing
+            pages, or the <a href="/pdf/extract-text">PDF text extractor</a>
+            for selectable text and OCR on scans.
+          </p>
           <h2>Start with the file you have</h2>
           <p>
             Use <a href="/pdf/image-to-pdf">Image to PDF</a> for phone scans and{" "}

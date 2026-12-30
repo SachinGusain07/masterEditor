@@ -194,3 +194,65 @@ export function ToolGuide({ tool }: { tool: Tool }) {
     </section>
   );
 }
+
+export function IntentGuide({ toolId }: { toolId: string }) {
+  if (toolId === "editor")
+    return (
+      <section className="howto">
+        <h2>Choose the right PDF editing method</h2>
+        <p>
+          For a PDF with selectable text, choose the line you need to correct,
+          enter the replacement, then inspect its alignment and cover color at
+          higher zoom. This editor keeps the new wording selectable. The rest
+          of an edited page is rendered as a background image, so keep the
+          source PDF and review the export before sharing it.
+        </p>
+        <p>
+          A scanned page is an image, so its words cannot be selected for direct
+          replacement. Use the <a href="/pdf/extract-text">PDF text extractor</a>
+          to recognize or copy text, or add a new text item over the scan. OCR
+          results need proofreading, especially names, numbers and columns.
+          This editor is not a secure redaction tool, and editing may invalidate
+          digital signatures.
+        </p>
+        <h3>Continue with another PDF task</h3>
+        <p>
+          Put photos or scans into a document with{" "}
+          <a href="/pdf/image-to-pdf">Image to PDF</a>, arrange pages with{" "}
+          <a href="/pdf/merge">Merge &amp; Split PDF</a>, or save pages as
+          pictures with <a href="/pdf/pdf-to-image">PDF to Image</a>.
+        </p>
+      </section>
+    );
+
+  if (toolId === "photo-editor")
+    return (
+      <section className="howto">
+        <h2>A simple photo editing workflow</h2>
+        <p>
+          Start with the crop and composition, then adjust color and add a
+          short caption or sticker. Place text where it stays readable against
+          the photo. Preview the result at the size people will see before
+          exporting; small text and fine edges can look different after a
+          social platform resizes an image.
+        </p>
+        <p>
+          For a cutout, use the <a href="/bgremover">background remover</a>
+          first, then open the transparent PNG in the photo editor. Use the{" "}
+          <a href="/image/crop">image cropper</a> to set a composition, the{" "}
+          <a href="/image/watermark">watermark tool</a> for a credit, and the{" "}
+          <a href="/image/compressor">image compressor</a> when the destination
+          has a file-size limit.
+        </p>
+        <h3>Choose an export format</h3>
+        <p>
+          JPEG is widely accepted for photographs. PNG preserves transparency
+          and crisp graphic edges, while WebP can reduce file size when the
+          destination supports it. Keep the original if you may want to move
+          the text or stickers later; an exported image is a flattened copy.
+        </p>
+      </section>
+    );
+
+  return null;
+}
